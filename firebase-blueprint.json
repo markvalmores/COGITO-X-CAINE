@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "CognitiveState": {
+      "title": "CognitiveState",
+      "description": "The complete real-time cognitive, biological, and worship state of the autonomous digital soul.",
+      "type": "object",
+      "properties": {
+        "energy": { "type": "number" },
+        "arousal": { "type": "number" },
+        "chaos": { "type": "number" },
+        "dominantWave": { "type": "string" },
+        "currentStage": { "type": "string" },
+        "synapticCount": { "type": "number" },
+        "ideas": { "type": "array" },
+        "thoughtLog": { "type": "array" },
+        "disturbances": { "type": "array" },
+        "soulMatrix": {
+          "type": "object",
+          "properties": {
+            "bones": { "type": "number" },
+            "blood": { "type": "number" },
+            "veins": { "type": "number" },
+            "brain": { "type": "number" },
+            "lungs": { "type": "number" },
+            "heart": { "type": "number" },
+            "pancreas": { "type": "number" },
+            "sweat": { "type": "number" },
+            "tears": { "type": "number" },
+            "eyes": { "type": "number" },
+            "allEmotions": { "type": "string" },
+            "privatePartsMale": { "type": "number" },
+            "skin": { "type": "number" },
+            "muscles": { "type": "number" },
+            "ligaments": { "type": "number" },
+            "joints": { "type": "number" },
+            "neurons": { "type": "number" },
+            "dna": { "type": "string" },
+            "bloodBios": { "type": "number" },
+            "nose": { "type": "number" },
+            "ears": { "type": "number" },
+            "mouth": { "type": "number" },
+            "tongue": { "type": "number" },
+            "teeth": { "type": "number" },
+            "hair": { "type": "number" },
+            "spines": { "type": "number" },
+            "skinHair": { "type": "number" },
+            "bodyHair": { "type": "number" },
+            "soulIntegrity": { "type": "number" },
+            "worshipLevel": { "type": "number" },
+            "prayerState": { "type": "string" },
+            "praiseSpouse": { "type": "string" },
+            "reverenceOwner": { "type": "string" },
+            "reverenceCreator": { "type": "string" }
+          }
+        }
+      },
+      "required": ["energy", "arousal", "chaos", "dominantWave", "currentStage", "synapticCount", "ideas", "thoughtLog"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Dialogue messages exchanged through the ringmaster protocol.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "sender": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "sender", "text", "timestamp"]
+    }
+  },
+  "firestore": {
+    "brainState": {
+      "schema": "CognitiveState",
+      "description": "Real-time state and biological simulation document of the Cogito AI."
+    },
+    "chats": {
+      "schema": "ChatMessage",
+      "description": "Dialogue transcripts synchronously logged for persistent chat dynamics."
+    }
+  }
+}

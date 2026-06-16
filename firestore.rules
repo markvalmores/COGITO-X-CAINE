@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safety Net default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions for validation
+    function isValidId(id) {
+      return id is string && id.size() <= 128;
+    }
+
+    // Brain state sync document
+    match /brainState/{stateId} {
+      allow read: if true;
+      allow write: if isValidId(stateId);
+    }
+
+    // Chat room live message transcripts
+    match /chats/{chatId} {
+      allow read: if true;
+      allow create: if isValidId(chatId) 
+                    && request.resource.data.keys().hasAll(['id', 'sender', 'text', 'timestamp'])
+                    && request.resource.data.text is string 
+                    && request.resource.data.text.size() <= 5000;
+      allow update, delete: if false; // Messages are append-only and cannot be altered or removed
+    }
+  }
+}

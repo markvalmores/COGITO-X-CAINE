@@ -1,0 +1,6 @@
+{
+  "name": "Autonomous Ideation Engine",
+  "description": "An autonomous creative AI engine that designs, evaluates, and optimizes original concepts across deep thought loops without human supervision.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

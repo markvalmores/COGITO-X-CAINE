@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Inter", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-cyber-dark: #050505;
+  --color-cyber-card: #0e0e0e;
+  --color-cyber-blue: #ffffff;
+  --color-cyber-green: #22c55e;
+  --color-cyber-purple: #9333ea;
+  --color-cyber-cyan: #ff4d00;
+  --color-cyber-orange: #ff4d00;
+}
+
+@layer base {
+  body {
+    background-color: #050505;
+    font-family: var(--font-sans);
+    color: #ffffff;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Custom Design Theme - Bold Typography specifics */
+.huge-type {
+  font-size: 5rem;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .huge-type {
+    font-size: 7rem;
+  }
+}
+
+.accent-text {
+  color: #ff4d00;
+}
+
+.mono-tag {
+  font-family: var(--font-mono);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.border-bold {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.border-bold-b {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.border-bold-t {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.border-bold-r {
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.border-bold-l {
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Custom terminal scanning, CRT reflections, and animations */
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.05; }
+  50% { transform: scale(1.1); opacity: 0.15; }
+  100% { transform: scale(0.95); opacity: 0.05; }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 4s ease-in-out infinite;
+}
+
+.crt-scanline::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+  z-index: 2;
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+}
+
